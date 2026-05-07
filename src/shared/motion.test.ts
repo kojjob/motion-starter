@@ -80,9 +80,7 @@ describe("enterStyle", () => {
 
   describe("slideLeft", () => {
     it("at progress=0 is offset to the RIGHT (entering from right)", () => {
-      expect(enterStyle(0, "slideLeft", 40).transform).toBe(
-        "translateX(40px)",
-      );
+      expect(enterStyle(0, "slideLeft", 40).transform).toBe("translateX(40px)");
     });
   });
 
@@ -108,12 +106,7 @@ describe("enterStyle", () => {
 
 describe("SPRINGS", () => {
   it("exposes 4 named presets", () => {
-    expect(Object.keys(SPRINGS)).toEqual([
-      "gentle",
-      "bouncy",
-      "firm",
-      "soft",
-    ]);
+    expect(Object.keys(SPRINGS)).toEqual(["gentle", "bouncy", "firm", "soft"]);
   });
 
   it("each preset has damping + stiffness", () => {
