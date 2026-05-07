@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 
 import {
   BadgeColorSchema,
+  BrandingSchema,
   ComparisonDataSchema,
   RecapDataSchema,
   StatRevealDataSchema,
@@ -9,6 +10,7 @@ import {
   TitleCardDataSchema,
 } from "./schemas";
 
+import branding from "../branding.json";
 import comparisonSample from "../data/comparison.sample.json";
 import recapSample from "../data/recap.sample.json";
 import statSample from "../data/stat.sample.json";
@@ -165,5 +167,34 @@ describe("StatSchema", () => {
         true,
       );
     }
+  });
+});
+
+describe("BrandingSchema", () => {
+  it("accepts the actual branding.json", () => {
+    expect(() => BrandingSchema.parse(branding)).not.toThrow();
+  });
+
+  it("rejects missing required color (e.g. 'brand')", () => {
+    const broken = JSON.parse(JSON.stringify(branding));
+    delete broken.colors.brand;
+    const result = BrandingSchema.safeParse(broken);
+    expect(result.success).toBe(false);
+  });
+
+  it("rejects missing 'name'", () => {
+    const broken = JSON.parse(JSON.stringify(branding));
+    delete broken.name;
+    expect(BrandingSchema.safeParse(broken).success).toBe(false);
+  });
+
+  it("accepts ctaLabel as null (the documented default)", () => {
+    const valid = { ...branding, ctaLabel: null };
+    expect(BrandingSchema.safeParse(valid).success).toBe(true);
+  });
+
+  it("accepts ctaLabel as a string", () => {
+    const valid = { ...branding, ctaLabel: "Try free" };
+    expect(BrandingSchema.safeParse(valid).success).toBe(true);
   });
 });

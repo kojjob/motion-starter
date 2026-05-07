@@ -1,7 +1,10 @@
 import branding from "../branding.json";
-import { BadgeColor, Branding } from "./types";
+import { BadgeColor, BrandingSchema } from "./schemas";
 
-export const theme = branding as Branding;
+// Validate branding.json against BrandingSchema at module load.
+// A malformed branding.json fails LOUDLY here instead of silently
+// breaking a render with a missing-color reference deep in a component.
+export const theme = BrandingSchema.parse(branding);
 
 export const badgeColor = (key: BadgeColor | undefined): string => {
   switch (key) {

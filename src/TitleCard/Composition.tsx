@@ -6,7 +6,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { TitleCardData } from "../types";
+import { TitleCardData } from "../schemas";
 import { theme } from "../theme";
 
 export const TitleCard: React.FC<TitleCardData> = ({

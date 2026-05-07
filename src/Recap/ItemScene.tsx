@@ -6,7 +6,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { RecapItem } from "../types";
+import { RecapItem } from "../schemas";
 import { badgeColor, theme } from "../theme";
 import { AnimatedNumber } from "../shared/AnimatedNumber";
 

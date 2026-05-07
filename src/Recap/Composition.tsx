@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Series } from "remotion";
-import { RecapData } from "../types";
+import { RecapData } from "../schemas";
 import { theme } from "../theme";
 import { TitleScene } from "./TitleScene";
 import { ItemScene } from "./ItemScene";

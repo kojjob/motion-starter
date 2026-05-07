@@ -6,7 +6,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { ComparisonData } from "../types";
+import { ComparisonData } from "../schemas";
 import { theme } from "../theme";
 import { Headline } from "../shared/Headline";
 import { CtaCard } from "../shared/CtaCard";

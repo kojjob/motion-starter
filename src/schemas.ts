@@ -79,6 +79,38 @@ export const TitleCardDataSchema = z.object({
 });
 
 // ============================================================================
+// Branding — colors, fonts, name, CTA. Loaded from branding.json at
+// module init time and validated against this schema (see src/theme.ts).
+// ============================================================================
+
+export const BrandingSchema = z.object({
+  name: z.string().min(1),
+  tagline: z.string(),
+  ctaUrl: z.string().min(1),
+  ctaLabel: z.string().nullable(),
+  colors: z.object({
+    bg: z.string(),
+    surface: z.string(),
+    brand: z.string(),
+    brandDark: z.string(),
+    light: z.string(),
+    muted: z.string(),
+    success: z.string(),
+    danger: z.string(),
+    warning: z.string(),
+  }),
+  fonts: z.object({
+    heading: z.string(),
+    body: z.string(),
+    mono: z.string(),
+  }),
+  radius: z.object({
+    box: z.number(),
+    pill: z.number(),
+  }),
+});
+
+// ============================================================================
 // Inferred types — canonical types for component props throughout the app.
 // Importing from here means types and runtime validation never drift.
 // ============================================================================
@@ -91,3 +123,4 @@ export type StatRevealData = z.infer<typeof StatRevealDataSchema>;
 export type ComparisonSide = z.infer<typeof ComparisonSideSchema>;
 export type ComparisonData = z.infer<typeof ComparisonDataSchema>;
 export type TitleCardData = z.infer<typeof TitleCardDataSchema>;
+export type Branding = z.infer<typeof BrandingSchema>;

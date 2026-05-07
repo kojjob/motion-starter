@@ -6,7 +6,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { StatRevealData } from "../types";
+import { StatRevealData } from "../schemas";
 import { theme } from "../theme";
 import { AnimatedNumber } from "../shared/AnimatedNumber";
 import { CtaCard } from "../shared/CtaCard";
