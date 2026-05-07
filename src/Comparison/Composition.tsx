@@ -1,15 +1,10 @@
 import React from "react";
-import {
-  AbsoluteFill,
-  interpolate,
-  spring,
-  useCurrentFrame,
-  useVideoConfig,
-} from "remotion";
+import { AbsoluteFill, useVideoConfig } from "remotion";
 import { ComparisonData } from "../schemas";
 import { theme } from "../theme";
 import { Headline } from "../shared/Headline";
 import { CtaCard } from "../shared/CtaCard";
+import { useEnter } from "../shared/motion";
 
 interface SideProps {
   label: string;
@@ -24,14 +19,7 @@ const Side: React.FC<SideProps> = ({
   accent,
   delaySeconds,
 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-
-  const enter = spring({
-    frame: frame - delaySeconds * fps,
-    fps,
-    config: { damping: 14, stiffness: 80 },
-  });
+  const enter = useEnter({ preset: "fadeUp", delaySeconds, distance: 40 });
 
   return (
     <div
@@ -44,8 +32,7 @@ const Side: React.FC<SideProps> = ({
         display: "flex",
         flexDirection: "column",
         gap: 24,
-        opacity: enter,
-        transform: `translateY(${interpolate(enter, [0, 1], [40, 0])}px)`,
+        ...enter,
       }}
     >
       <div
