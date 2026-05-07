@@ -1,0 +1,12 @@
+{
+  "title": "Before & after",
+  "before": {
+    "label": "Before",
+    "description": "12 hours of manual price checks every Monday."
+  },
+  "after": {
+    "label": "After",
+    "description": "Brief in your inbox at 6am with revenue actions ranked."
+  },
+  "conclusion": "Same data. 12 hours back."
+}

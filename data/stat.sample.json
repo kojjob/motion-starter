@@ -1,0 +1,9 @@
+{
+  "hook": "We just hit",
+  "stat": {
+    "value": 1000,
+    "suffix": "+",
+    "decimals": 0
+  },
+  "context": "paying customers in 6 months."
+}

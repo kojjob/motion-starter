@@ -1,0 +1,30 @@
+{
+  "subtitle": "Weekly digest",
+  "title": "AcmeBrand · Week of May 4",
+  "items": [
+    {
+      "label": "Stockout",
+      "badgeColor": "warning",
+      "headline": "RivalGoods went out of stock",
+      "detail": "3 SKUs unavailable for 48h"
+    },
+    {
+      "label": "Price drop",
+      "badgeColor": "success",
+      "headline": "ChallengerCo dropped 25%",
+      "detail": "First markdown in 4 months",
+      "stat": {
+        "before": 39.99,
+        "after": 29.99,
+        "prefix": "£",
+        "decimals": 2
+      }
+    },
+    {
+      "label": "Promo launch",
+      "badgeColor": "brand",
+      "headline": "MarketLeader launched 2-for-1",
+      "detail": "Pushing hard on Reels"
+    }
+  ]
+}

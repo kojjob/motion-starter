@@ -1,0 +1,26 @@
+{
+  "name": "Acme",
+  "tagline": "Make X your edge.",
+  "ctaUrl": "acme.com",
+  "ctaLabel": null,
+  "colors": {
+    "bg": "#0f1923",
+    "surface": "#1a2632",
+    "brand": "#1f8cf9",
+    "brandDark": "#166ac0",
+    "light": "#f5f7f8",
+    "muted": "#8a9aab",
+    "success": "#22c55e",
+    "danger": "#ef4444",
+    "warning": "#f59e0b"
+  },
+  "fonts": {
+    "heading": "\"Inter\", system-ui, -apple-system, sans-serif",
+    "body": "\"Inter\", system-ui, -apple-system, sans-serif",
+    "mono": "\"JetBrains Mono\", ui-monospace, \"SF Mono\", monospace"
+  },
+  "radius": {
+    "box": 8,
+    "pill": 9999
+  }
+}
