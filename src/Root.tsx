@@ -6,6 +6,7 @@ import {
   RECAP_TITLE_SEC,
   RECAP_ITEM_SEC,
   RECAP_CTA_SEC,
+  RECAP_TRANSITION_FRAMES,
 } from "./Recap/Composition";
 import { StatReveal } from "./StatReveal/Composition";
 import { Comparison } from "./Comparison/Composition";
@@ -17,11 +18,21 @@ import comparisonSample from "../data/comparison.sample.json";
 import titleSample from "../data/title.sample.json";
 
 import {
-  ComparisonData,
+  ComparisonDataSchema,
   RecapData,
-  StatRevealData,
-  TitleCardData,
-} from "./types";
+  RecapDataSchema,
+  StatRevealDataSchema,
+  TitleCardDataSchema,
+} from "./schemas";
+
+// Each sample JSON is parsed through its schema at module load. A malformed
+// sample fails the build/test/render LOUDLY here instead of producing a
+// blank frame at render time. This is the runtime safety promise of moving
+// to Zod.
+const recapDefaults = RecapDataSchema.parse(recapSample);
+const statDefaults = StatRevealDataSchema.parse(statSample);
+const comparisonDefaults = ComparisonDataSchema.parse(comparisonSample);
+const titleDefaults = TitleCardDataSchema.parse(titleSample);
 
 const FPS = 30;
 
@@ -31,9 +42,15 @@ const aspects = [
 ] as const;
 
 const recapDuration = (data: RecapData): number => {
-  const seconds =
-    RECAP_TITLE_SEC + data.items.length * RECAP_ITEM_SEC + RECAP_CTA_SEC;
-  return Math.round(seconds * FPS);
+  const sequenceFrames =
+    (RECAP_TITLE_SEC + data.items.length * RECAP_ITEM_SEC + RECAP_CTA_SEC) *
+    FPS;
+  // Cross-fades overlap the boundary between consecutive sequences,
+  // so total visible duration is shorter by (numTransitions) frames.
+  // numTransitions = title→item1 + item↔item × (items-1) + lastItem→cta
+  //                 = items.length + 1
+  const transitionFrames = (data.items.length + 1) * RECAP_TRANSITION_FRAMES;
+  return Math.round(sequenceFrames - transitionFrames);
 };
 
 export const Root: React.FC = () => {
@@ -44,13 +61,14 @@ export const Root: React.FC = () => {
           key={`Recap-${a.suffix}`}
           id={`Recap-${a.suffix}`}
           component={Recap}
+          schema={RecapDataSchema}
           fps={FPS}
           width={a.width}
           height={a.height}
-          defaultProps={recapSample as RecapData}
-          durationInFrames={recapDuration(recapSample as RecapData)}
+          defaultProps={recapDefaults}
+          durationInFrames={recapDuration(recapDefaults)}
           calculateMetadata={async ({ props }) => ({
-            durationInFrames: recapDuration(props as RecapData),
+            durationInFrames: recapDuration(props),
           })}
         />
       ))}
@@ -60,11 +78,12 @@ export const Root: React.FC = () => {
           key={`StatReveal-${a.suffix}`}
           id={`StatReveal-${a.suffix}`}
           component={StatReveal}
+          schema={StatRevealDataSchema}
           fps={FPS}
           width={a.width}
           height={a.height}
           durationInFrames={FPS * 12}
-          defaultProps={statSample as StatRevealData}
+          defaultProps={statDefaults}
         />
       ))}
 
@@ -73,11 +92,12 @@ export const Root: React.FC = () => {
           key={`Comparison-${a.suffix}`}
           id={`Comparison-${a.suffix}`}
           component={Comparison}
+          schema={ComparisonDataSchema}
           fps={FPS}
           width={a.width}
           height={a.height}
           durationInFrames={FPS * 15}
-          defaultProps={comparisonSample as ComparisonData}
+          defaultProps={comparisonDefaults}
         />
       ))}
 
@@ -86,11 +106,12 @@ export const Root: React.FC = () => {
           key={`TitleCard-${a.suffix}`}
           id={`TitleCard-${a.suffix}`}
           component={TitleCard}
+          schema={TitleCardDataSchema}
           fps={FPS}
           width={a.width}
           height={a.height}
           durationInFrames={FPS * 8}
-          defaultProps={titleSample as TitleCardData}
+          defaultProps={titleDefaults}
         />
       ))}
     </>

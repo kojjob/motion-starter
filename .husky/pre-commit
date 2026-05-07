@@ -1,0 +1,6 @@
+#!/usr/bin/env sh
+# Format staged files in place, then verify the whole project compiles
+# and tests pass. If any step fails, the commit is aborted.
+npx lint-staged && \
+npx tsc --noEmit && \
+npx vitest run

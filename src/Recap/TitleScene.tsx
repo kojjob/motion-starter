@@ -1,12 +1,7 @@
 import React from "react";
-import {
-  AbsoluteFill,
-  interpolate,
-  spring,
-  useCurrentFrame,
-  useVideoConfig,
-} from "remotion";
+import { AbsoluteFill } from "remotion";
 import { theme } from "../theme";
+import { useEnter } from "../shared/motion";
 
 interface Props {
   title: string;
@@ -14,14 +9,8 @@ interface Props {
 }
 
 export const TitleScene: React.FC<Props> = ({ title, subtitle }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-
-  const enter = spring({
-    frame,
-    fps,
-    config: { damping: 14, stiffness: 90 },
-  });
+  const subtitleEnter = useEnter({ preset: "fadeUp", distance: 20 });
+  const titleEnter = useEnter({ preset: "fadeUp", distance: 40 });
 
   return (
     <AbsoluteFill
@@ -42,8 +31,7 @@ export const TitleScene: React.FC<Props> = ({ title, subtitle }) => {
             color: theme.colors.muted,
             textTransform: "uppercase",
             letterSpacing: 4,
-            opacity: enter,
-            transform: `translateY(${interpolate(enter, [0, 1], [20, 0])}px)`,
+            ...subtitleEnter,
           }}
         >
           {subtitle}
@@ -56,8 +44,7 @@ export const TitleScene: React.FC<Props> = ({ title, subtitle }) => {
           fontWeight: 700,
           color: theme.colors.light,
           letterSpacing: -3,
-          opacity: enter,
-          transform: `translateY(${interpolate(enter, [0, 1], [40, 0])}px)`,
+          ...titleEnter,
         }}
       >
         {title}

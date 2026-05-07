@@ -1,34 +1,23 @@
 import React from "react";
-import {
-  AbsoluteFill,
-  interpolate,
-  spring,
-  useCurrentFrame,
-  useVideoConfig,
-} from "remotion";
-import { StatRevealData } from "../types";
+import { AbsoluteFill, useVideoConfig } from "remotion";
+import { StatRevealData } from "../schemas";
 import { theme } from "../theme";
 import { AnimatedNumber } from "../shared/AnimatedNumber";
 import { CtaCard } from "../shared/CtaCard";
+import { useEnter } from "../shared/motion";
 
 export const StatReveal: React.FC<StatRevealData> = ({
   hook,
   stat,
   context,
 }) => {
-  const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
 
-  const hookEnter = spring({
-    frame,
-    fps,
-    config: { damping: 14, stiffness: 90 },
-  });
-
-  const contextEnter = spring({
-    frame: frame - fps * 1.8,
-    fps,
-    config: { damping: 14, stiffness: 90 },
+  const hookEnter = useEnter({ preset: "fadeUp", distance: 20 });
+  const contextEnter = useEnter({
+    preset: "fadeUp",
+    delaySeconds: 1.8,
+    distance: 20,
   });
 
   // CTA enters in the last ~3s.
@@ -51,8 +40,7 @@ export const StatReveal: React.FC<StatRevealData> = ({
           fontFamily: theme.fonts.body,
           fontSize: 48,
           color: theme.colors.muted,
-          opacity: hookEnter,
-          transform: `translateY(${interpolate(hookEnter, [0, 1], [20, 0])}px)`,
+          ...hookEnter,
         }}
       >
         {hook}
@@ -77,8 +65,7 @@ export const StatReveal: React.FC<StatRevealData> = ({
           fontWeight: 600,
           color: theme.colors.light,
           maxWidth: 1400,
-          opacity: contextEnter,
-          transform: `translateY(${interpolate(contextEnter, [0, 1], [20, 0])}px)`,
+          ...contextEnter,
         }}
       >
         {context}

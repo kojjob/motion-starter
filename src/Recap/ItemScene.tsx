@@ -1,14 +1,9 @@
 import React from "react";
-import {
-  AbsoluteFill,
-  interpolate,
-  spring,
-  useCurrentFrame,
-  useVideoConfig,
-} from "remotion";
-import { RecapItem } from "../types";
+import { AbsoluteFill } from "remotion";
+import { RecapItem } from "../schemas";
 import { badgeColor, theme } from "../theme";
 import { AnimatedNumber } from "../shared/AnimatedNumber";
+import { useEnter } from "../shared/motion";
 
 interface Props {
   item: RecapItem;
@@ -17,15 +12,7 @@ interface Props {
 }
 
 export const ItemScene: React.FC<Props> = ({ item, index, total }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-
-  const enter = spring({
-    frame,
-    fps,
-    config: { damping: 14, stiffness: 80 },
-  });
-
+  const enter = useEnter({ preset: "fadeUp", distance: 30 });
   const accent = badgeColor(item.badgeColor);
 
   return (
@@ -58,8 +45,7 @@ export const ItemScene: React.FC<Props> = ({ item, index, total }) => {
           gap: 32,
           maxWidth: 1400,
           textAlign: "center",
-          opacity: enter,
-          transform: `translateY(${interpolate(enter, [0, 1], [30, 0])}px)`,
+          ...enter,
         }}
       >
         {item.label && (
@@ -105,39 +91,41 @@ export const ItemScene: React.FC<Props> = ({ item, index, total }) => {
           {item.headline}
         </div>
 
-        {item.stat && item.stat.before !== undefined && item.stat.after !== undefined && (
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 32,
-              fontFamily: theme.fonts.mono,
-            }}
-          >
+        {item.stat &&
+          item.stat.before !== undefined &&
+          item.stat.after !== undefined && (
             <div
               style={{
-                fontSize: 56,
-                color: theme.colors.muted,
-                textDecoration: "line-through",
-                textDecorationColor: theme.colors.danger,
+                display: "flex",
+                alignItems: "center",
+                gap: 32,
+                fontFamily: theme.fonts.mono,
               }}
             >
-              {item.stat.prefix ?? ""}
-              {item.stat.before.toFixed(item.stat.decimals ?? 0)}
-              {item.stat.suffix ?? ""}
+              <div
+                style={{
+                  fontSize: 56,
+                  color: theme.colors.muted,
+                  textDecoration: "line-through",
+                  textDecorationColor: theme.colors.danger,
+                }}
+              >
+                {item.stat.prefix ?? ""}
+                {item.stat.before.toFixed(item.stat.decimals ?? 0)}
+                {item.stat.suffix ?? ""}
+              </div>
+              <div style={{ fontSize: 28, color: theme.colors.muted }}>→</div>
+              <AnimatedNumber
+                from={item.stat.before}
+                to={item.stat.after}
+                prefix={item.stat.prefix}
+                suffix={item.stat.suffix}
+                decimals={item.stat.decimals ?? 0}
+                fontSize={96}
+                color={accent}
+              />
             </div>
-            <div style={{ fontSize: 28, color: theme.colors.muted }}>→</div>
-            <AnimatedNumber
-              from={item.stat.before}
-              to={item.stat.after}
-              prefix={item.stat.prefix}
-              suffix={item.stat.suffix}
-              decimals={item.stat.decimals ?? 0}
-              fontSize={96}
-              color={accent}
-            />
-          </div>
-        )}
+          )}
 
         {item.stat && item.stat.value !== undefined && (
           <AnimatedNumber

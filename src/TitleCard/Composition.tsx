@@ -1,36 +1,24 @@
 import React from "react";
-import {
-  AbsoluteFill,
-  interpolate,
-  spring,
-  useCurrentFrame,
-  useVideoConfig,
-} from "remotion";
-import { TitleCardData } from "../types";
+import { AbsoluteFill } from "remotion";
+import { TitleCardData } from "../schemas";
 import { theme } from "../theme";
+import { useEnter } from "../shared/motion";
 
 export const TitleCard: React.FC<TitleCardData> = ({
   eyebrow,
   title,
   attribution,
 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-
-  const eyebrowEnter = spring({
-    frame,
-    fps,
-    config: { damping: 14, stiffness: 90 },
+  const eyebrowEnter = useEnter({ preset: "fadeUp", distance: 20 });
+  const titleEnter = useEnter({
+    preset: "fadeUp",
+    delaySeconds: 0.4,
+    distance: 40,
   });
-  const titleEnter = spring({
-    frame: frame - fps * 0.4,
-    fps,
-    config: { damping: 14, stiffness: 80 },
-  });
-  const attributionEnter = spring({
-    frame: frame - fps * 1.4,
-    fps,
-    config: { damping: 14, stiffness: 90 },
+  const attributionEnter = useEnter({
+    preset: "fadeUp",
+    delaySeconds: 1.4,
+    distance: 20,
   });
 
   return (
@@ -53,8 +41,7 @@ export const TitleCard: React.FC<TitleCardData> = ({
             color: theme.colors.brand,
             textTransform: "uppercase",
             letterSpacing: 6,
-            opacity: eyebrowEnter,
-            transform: `translateY(${interpolate(eyebrowEnter, [0, 1], [20, 0])}px)`,
+            ...eyebrowEnter,
           }}
         >
           {eyebrow}
@@ -70,8 +57,7 @@ export const TitleCard: React.FC<TitleCardData> = ({
           letterSpacing: -3,
           lineHeight: 1.05,
           maxWidth: 1500,
-          opacity: titleEnter,
-          transform: `translateY(${interpolate(titleEnter, [0, 1], [40, 0])}px)`,
+          ...titleEnter,
         }}
       >
         {title}
@@ -83,8 +69,7 @@ export const TitleCard: React.FC<TitleCardData> = ({
             fontFamily: theme.fonts.body,
             fontSize: 36,
             color: theme.colors.muted,
-            opacity: attributionEnter,
-            transform: `translateY(${interpolate(attributionEnter, [0, 1], [20, 0])}px)`,
+            ...attributionEnter,
           }}
         >
           {attribution}
