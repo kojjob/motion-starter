@@ -6,6 +6,7 @@ import {
   RECAP_TITLE_SEC,
   RECAP_ITEM_SEC,
   RECAP_CTA_SEC,
+  RECAP_TRANSITION_FRAMES,
 } from "./Recap/Composition";
 import { StatReveal } from "./StatReveal/Composition";
 import { Comparison } from "./Comparison/Composition";
@@ -41,9 +42,15 @@ const aspects = [
 ] as const;
 
 const recapDuration = (data: RecapData): number => {
-  const seconds =
-    RECAP_TITLE_SEC + data.items.length * RECAP_ITEM_SEC + RECAP_CTA_SEC;
-  return Math.round(seconds * FPS);
+  const sequenceFrames =
+    (RECAP_TITLE_SEC + data.items.length * RECAP_ITEM_SEC + RECAP_CTA_SEC) *
+    FPS;
+  // Cross-fades overlap the boundary between consecutive sequences,
+  // so total visible duration is shorter by (numTransitions) frames.
+  // numTransitions = title→item1 + item↔item × (items-1) + lastItem→cta
+  //                 = items.length + 1
+  const transitionFrames = (data.items.length + 1) * RECAP_TRANSITION_FRAMES;
+  return Math.round(sequenceFrames - transitionFrames);
 };
 
 export const Root: React.FC = () => {
